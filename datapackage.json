@@ -1,0 +1,169 @@
+{
+  "name": "amazon-deforestation",
+  "title": "Amazon Deforestation by Year and State Since 1988 (PRODES)",
+  "description": "Clearing of the Brazilian Amazon fell to 3,335 km² in the year to July 2026, the lowest since records began in 1988 and about a ninth of the 1995 peak, by INPE's preliminary estimate. Annual deforestation in Brazil's Legal Amazon, in total and for its nine states, from the PRODES satellite monitoring programme of Brazil's National Institute for Space Research.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "Amazon deforestation",
+    "PRODES",
+    "INPE",
+    "Brazil deforestation by year",
+    "Legal Amazon",
+    "Amazon rainforest clearing",
+    "deforestation by state Brazil",
+    "Lula Bolsonaro deforestation",
+    "TerraBrasilis",
+    "Amazon deforestation 2026"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-SA-4.0",
+      "title": "INPE: \"The work, Brazilian biomes monitoring program of NATIONAL INSTITUTE FOR SPACE RESEARCH. COORDINATION-GENERAL OFFICE OF EARTH SCIENCES, is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License.\"",
+      "path": "https://terrabrasilis.dpi.inpe.br/en/citations-and-use-licence/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "INPE, PRODES Legal Amazon deforestation rates, TerraBrasilis dashboard (rates file)",
+      "path": "https://terrabrasilis.dpi.inpe.br/app/dashboard/deforestation/biomes/legal_amazon/rates"
+    },
+    {
+      "title": "INPE BiomasBR, PRODES: annual monitoring of native vegetation suppression",
+      "path": "https://data.inpe.br/biomasbr/prodes-monitoramento-anual-da-supressao-de-vegetacao-nativa/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 420,
+    "gate": {
+      "resources": {
+        "annual": {
+          "key": "year",
+          "minRows": 39
+        },
+        "by-state": {
+          "key": [
+            "year",
+            "state_code"
+          ],
+          "minRows": 351
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "annual",
+      "path": "data/annual.csv",
+      "title": "Deforestation in the Legal Amazon per year",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "PRODES year, named after the year it ends: 2026 is August 2025 to July 2026."
+          },
+          {
+            "name": "period_start",
+            "type": "date",
+            "description": "First day of the PRODES year (1 August)."
+          },
+          {
+            "name": "period_end",
+            "type": "date",
+            "description": "Last day of the PRODES year (31 July)."
+          },
+          {
+            "name": "deforestation_km2",
+            "type": "integer",
+            "description": "Area of forest cleared (clear-cut) in the year, square kilometres, as INPE's annual rate."
+          },
+          {
+            "name": "preliminary",
+            "type": "boolean",
+            "description": "True for the latest year, an estimate INPE replaces with a final figure the following year."
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    },
+    {
+      "name": "by-state",
+      "path": "data/by-state.csv",
+      "title": "Deforestation per year by state of the Legal Amazon",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "PRODES year, named after the year it ends: 2026 is August 2025 to July 2026."
+          },
+          {
+            "name": "state_code",
+            "type": "string",
+            "description": "State abbreviation."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State."
+          },
+          {
+            "name": "deforestation_km2",
+            "type": "integer",
+            "description": "Area cleared in the state in the year, square kilometres."
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "state_code"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "annual-deforestation",
+      "title": "Amazon clearing fell to its lowest on record in the year to July 2026",
+      "description": "Forest cleared in Brazil's Legal Amazon each PRODES year (August to July), km², 1988 to 2026. The last year is INPE's preliminary estimate.",
+      "resourceName": "annual",
+      "specType": "plot",
+      "spec": {
+        "height": 360,
+        "marginLeft": 56,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            30000
+          ],
+          "label": "Forest cleared (km² a year)"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "deforestation_km2",
+            "stroke": "#111827",
+            "tip": true
+          }
+        ]
+      }
+    }
+  ]
+}
