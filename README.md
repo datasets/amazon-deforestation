@@ -3,7 +3,7 @@ How fast is the Amazon being cleared, and is it slowing? This dataset gives the 
 ## What stands out
 
 - **Clearing fell to a record low.** INPE estimates that 3,335 km² was cleared in the year to July 2026, the lowest since records began in 1988 and about a ninth of the peak of 29,059 km² in 1995. The previous low was 4,571 km² in 2012.
-- **Four years of falls after a rise.** Clearing rose from 7,536 km² in 2018 to 13,038 km² in 2021, and has fallen every year since 2022: 11,594, 9,064, 6,518, 5,731 and now 3,335 km².
+- **Five years of falls after a rise.** Clearing rose from 7,536 km² in 2018 to 13,038 km² in 2021, and has fallen every year since: 11,594 km² in 2022, then 9,064, 6,518, 5,731 and now 3,335 km².
 - **Half a million square kilometres since 1988.** About 507,000 km² has been cleared over the period, roughly the area of Spain.
 - **Pará clears the most.** It accounted for about a third of clearing in 2026 (1,130 km²), ahead of Mato Grosso (849 km²) and Amazonas (525 km²).
 
